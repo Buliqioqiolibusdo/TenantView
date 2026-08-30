@@ -115,6 +115,8 @@ def chat(
                 reply = _python_chat(uid, message, session=session, max_steps=max_steps)
             except ModelError as exc:
                 raise ChatError(502, f"model error: {exc}") from exc
+            except SystemExit as exc:
+                raise ChatError(502, f"model error: {exc}") from exc
         else:
             reply = _hermes_chat(uid, message, session=session, timeout=timeout)
 

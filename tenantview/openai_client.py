@@ -19,7 +19,10 @@ def chat_completions(
     timeout: int = 120,
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    base, key, model = model_config()
+    try:
+        base, key, model = model_config()
+    except SystemExit as exc:
+        raise ModelError(str(exc) or "missing TENANTVIEW_BASE_URL or TENANTVIEW_API_KEY") from exc
     body: dict[str, Any] = {"model": model, "messages": messages}
     if tools:
         body["tools"] = tools
