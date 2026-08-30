@@ -99,6 +99,22 @@ class ServeHttpTests(unittest.TestCase):
         )
         self.assertEqual(status, 404)
 
+    def test_python_chat_without_gateway_is_502(self) -> None:
+        for key in (
+            "TENANTVIEW_BASE_URL",
+            "TENANTVIEW_API_KEY",
+            "FSAGENT_BASE_URL",
+            "FSAGENT_API_KEY",
+        ):
+            os.environ.pop(key, None)
+        status, payload = self._json(
+            "/v1/chat",
+            method="POST",
+            body={"employeeId": "1886", "message": "hi", "engine": "python"},
+        )
+        self.assertEqual(status, 502)
+        self.assertIn("missing TENANTVIEW_BASE_URL", payload.get("error", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

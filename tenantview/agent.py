@@ -72,11 +72,11 @@ def run_turn(
     for step in range(max_steps):
         try:
             payload = chat_completions(messages, tools=TOOLS)
-        except ModelError as exc:
-            raise SystemExit(f"model error: {exc}") from exc
+        except ModelError:
+            raise
         choices = payload.get("choices") or []
         if not choices:
-            raise SystemExit(f"empty model response: {json.dumps(payload)[:500]}")
+            raise ModelError(f"empty model response: {json.dumps(payload)[:500]}")
         choice = choices[0]
         assistant = _assistant_message(choice)
         messages.append(assistant)
@@ -109,5 +109,8 @@ def chat_once(uid: str, text: str, *, max_steps: int = 8) -> str:
     def emit(msg: str) -> None:
         print(msg, file=sys.stderr)
 
-    answer, _ = run_turn(uid, text, max_steps=max_steps, on_event=emit)
+    try:
+        answer, _ = run_turn(uid, text, max_steps=max_steps, on_event=emit)
+    except ModelError as exc:
+        raise SystemExit(f"model error: {exc}") from exc
     return answer
