@@ -1,0 +1,9 @@
+[project]
+name = "tenantview-skill-runtime"
+version = "0.1.0"
+description = "Shared Python env for company/department skills (not per employee)"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false

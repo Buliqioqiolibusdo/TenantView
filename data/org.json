@@ -1,0 +1,6 @@
+{
+  "employees": {
+    "1886": { "depts": ["finance"] },
+    "1699": { "depts": ["hr"] }
+  }
+}

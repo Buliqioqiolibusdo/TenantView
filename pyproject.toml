@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tenantview"
+version = "0.2.0"
+description = "Shared-host control plane; Warden is the per-tenant filesystem view around an untrusted agent"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+tenantview = "tenantview.cli:main"
+tv = "tenantview.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tenantview*", "fsagent*"]
+
+[tool.setuptools.package-data]
+"tenantview.warden" = ["jail_inner.sh"]

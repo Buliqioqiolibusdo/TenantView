@@ -1,0 +1,7 @@
+# Fallback if SYS_ADMIN is not enough for nested unshare on this kernel.
+#   docker compose -f deploy/compose.yml -f deploy/compose.privileged.yml up --build
+# Do not treat this as "one container per employee".
+
+services:
+  tenantview:
+    privileged: true

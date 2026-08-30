@@ -1,0 +1,29 @@
+.git
+.gitignore
+.env
+**/.env
+.venv
+venv
+
+tests
+docs
+data
+*.md
+!README.md
+
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.egg-info
+.pytest_cache
+
+# local CLI wrapper; image uses python3 -m tenantview
+tv
+
+# release stage COPYs this; do not ignore deploy/.cache
+deploy/.last-jail-mode
+deploy/smoke.sh
+deploy/compose.yml
+deploy/compose.privileged.yml
+deploy/build-release.sh
+deploy/README.md

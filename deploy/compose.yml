@@ -1,0 +1,42 @@
+# Production shape: one process, host data, Warden inside the container.
+# Image is the kitchen; unshare view is still the tenant lock.
+#
+#   export TENANTVIEW_SERVE_TOKEN=$(openssl rand -hex 16)
+#   export TENANTVIEW_UID=$(id -u) TENANTVIEW_GID=$(id -g)
+#   docker compose -f deploy/compose.yml up --build
+#
+# Nested unshare needs privileged on this kernel. See deploy/README.md.
+# UID/GID must match the owner of data/ (this host is often not 1000).
+
+services:
+  tenantview:
+    image: tenantview:latest
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: release
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      TENANTVIEW_DATA: /data
+      TENANTVIEW_HERMES_HOME: /opt/hermes
+      TENANTVIEW_HOST: 0.0.0.0
+      TENANTVIEW_PORT: "8787"
+      TENANTVIEW_ENGINE: hermes
+      TENANTVIEW_SERVE_TOKEN: ${TENANTVIEW_SERVE_TOKEN:-}
+    volumes:
+      - ../data:/data
+    privileged: true
+    user: "${TENANTVIEW_UID:-1000}:${TENANTVIEW_GID:-1000}"
+    devices:
+      - /dev/net/tun
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/health', timeout=2)"]
+      interval: 20s
+      timeout: 3s
+      retries: 5
+      start_period: 20s

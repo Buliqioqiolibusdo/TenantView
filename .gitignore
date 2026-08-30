@@ -1,0 +1,30 @@
+.env
+**/.env
+
+# Local development notes / progress (not published)
+docs/
+
+# Tenant disk: keep seeds (skills, markers, MEMORY.md, cron.json, org.json).
+# Ignore Hermes home, jobs, sessions, and anything probes write into workspace.
+data/profile/*/harness/
+data/profile/*/jobs/
+data/profile/*/sessions/
+data/profile/*/workspace/*
+!data/profile/*/workspace/marker.txt
+data/profile/*/skills/probe-write.txt
+data/.cron-fired.json
+data/runtime/python/.venv/
+data/runtime/python/.python-version
+
+deploy/.last-jail-mode
+deploy/.cache/
+
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+/tmp/
+.warden-*/
+.fsagent-jail-*/
